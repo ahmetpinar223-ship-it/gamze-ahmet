@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>gamze∞ahmet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+color:#5a1a2c;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Giriş */
+#login,#content{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+input{
+padding:12px;
+border-radius:10px;
+border:none;
+font-size:16px;
+width:220px;
+}
+
+button{
+margin-top:15px;
+padding:10px 30px;
+border:none;
+border-radius:30px;
+background:#c9184a;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+h1{font-size:36px}
+
+/* Sayaç */
+.counter{
+margin:20px 0;
+font-size:20px;
+font-weight:bold;
+}
+
+/* Kalpler */
+.heart{
+position:fixed;
+bottom:-20px;
+animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+/* Mektuplar */
+.letters{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:25px;
+}
+
+.letter{
+width:180px;
+height:120px;
+background:#fff;
+border-radius:15px;
+margin:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.letter:hover{transform:scale(1.05)}
+
+/* Galeri */
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:20px;
+}
+.gallery img{
+width:130px;
+height:130px;
+object-fit:cover;
+border-radius:15px;
+margin:8px;
+}
+
+/* Gizli */
+.secret{
+margin-top:25px;
+font-size:14px;
+opacity:0.7;
+cursor:pointer;
+}
+
+/* Müzik */
+.player{
+position:fixed;
+bottom:15px;
+right:15px;
+background:white;
+padding:10px 15px;
+border-radius:30px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://files.catbox.moe/3e6zqn.mp3" type="audio/mpeg">
+</audio>
+
+<div class="player" onclick="toggleMusic()">🎵</div>
+
+<div id="login">
+<h1>💖 gamze∞ahmet 💖</h1>
+<p>Bu sayfa sadece kalpten bilenlere açılır…</p>
+<input type="password" id="password" placeholder="26/11/2025">
+<button onclick="check()">Giriş</button>
+</div>
+
+<div id="content" style="display:none;">
+<h1>💞 gamze∞ahmet 💞</h1>
+
+<p>
+Hayatımın en güzel şarkısı sen oldun.  
+Gülüşün kalbime ev,  
+ellerin ruhuma huzur oldu.  
+Bu sayfa, sana olan sevgimin küçük ama sonsuz hali…
+</p>
+
+<div class="counter" id="counter"></div>
+
+<h3>💌 Sürpriz Mektuplar</h3>
+<div class="letters">
+<div class="letter" onclick="openLetter('Seni sevmek, kalbimin en doğru kararı 💖')">💌 Aç</div>
+<div class="letter" onclick="openLetter('Gözlerine baktığımda geleceğimi görüyorum 🌹')">💌 Aç</div>
+<div class="letter" onclick="openLetter('İyi ki sen, iyi ki biz ∞')">💌 Aç</div>
+</div>
+
+<h3>📸 Anılarımız</h3>
+<div class="gallery">
+<img src="https://picsum.photos/200?1">
+<img src="https://picsum.photos/200?2">
+<img src="https://picsum.photos/200?3">
+</div>
+
+<div class="secret" onclick="secret()">
+∞ Buraya sadece kalpten gelenler tıklar
+</div>
+</div>
+
+<script>
+function check(){
+if(password.value==="26/11/2025"){
+login.style.display="none";
+content.style.display="flex";
+music.play();
+hearts();
+counter();
+}else alert("Yanlış şifre ama doğru kalp burada ❤️");
+}
+
+function toggleMusic(){
+music.paused?music.play():music.pause();
+}
+
+function openLetter(text){alert(text)}
+
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=15+Math.random()*20+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+}
+
+function counter(){
+let start=new Date("2025-11-26");
+setInterval(()=>{
+let now=new Date();
+let days=Math.floor((now-start)/(1000*60*60*24));
+counter.innerHTML="💞 Birlikte geçen süre: "+days+" gün";
+},1000);
+}
+
+function secret(){
+alert("Sonsuzluk, senin adını taşıyor… ♾️💍");
+}
+</script>
+
+</body>
+</html>
